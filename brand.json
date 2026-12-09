@@ -1,0 +1,20 @@
+{
+	"colors": {
+		"navy": "#0F1D38",
+		"darkBlue": "#214796",
+		"white": "#FFFFFF",
+		"teal": "#00B6D8",
+		"ring": "rgba(0, 182, 216, 0.18)"
+	},
+	"fonts": {
+		"headline": "fonts/alata/Alata-Regular.ttf",
+		"text": "fonts/roboto-slab/RobotoSlab[wght].ttf"
+	},
+	"products": [
+		{ "name": "Custom Permalinks", "repo": "samiahmedsiddiqui/custom-permalinks", "platform": "wordpress", "symbol": "Chain", "accent": "#00B6D8" },
+		{ "name": "HTTP Auth", "repo": "samiahmedsiddiqui/http-auth", "platform": "wordpress", "symbol": "Padlock", "accent": "#F59E0B" },
+		{ "name": "Prevent XSS Vulnerability", "repo": "samiahmedsiddiqui/prevent-xss-vulnerability", "platform": "wordpress", "symbol": "Shield", "accent": "#EF4444" },
+		{ "name": "Make Paths Relative", "repo": "samiahmedsiddiqui/make-paths-relative", "platform": "wordpress", "symbol": "Branching path", "accent": "#A3E635" },
+		{ "name": "AgentWelcome", "repo": "samiahmedsiddiqui/agentwelcome", "platform": "wordpress", "symbol": "Document with a spark", "accent": "#7C3AED" }
+	]
+}

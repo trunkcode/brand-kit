@@ -1,0 +1,14 @@
+{
+	"name": "brand-kit",
+	"private": true,
+	"description": "Shared brand, images, community files and conventions.",
+	"license": "GPL-3.0-or-later",
+	"type": "module",
+	"engines": {
+		"node": ">=22.13"
+	},
+	"scripts": {
+		"images": "node bin/images.mjs",
+		"sync": "node bin/sync.mjs"
+	}
+}
