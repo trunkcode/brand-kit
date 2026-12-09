@@ -126,14 +126,14 @@ ${ symbolSvg( 'symbol' ) }`,
 const socialPreview = {
 	css: `
 .canvas { background: ${ background }; }
-.name { position: absolute; left: 96px; top: 150px; font-family: Alata; font-size: 84px; line-height: 1.1; }
-.description { position: absolute; left: 96px; top: 270px; width: 780px; font-family: "Roboto Slab"; font-weight: 400; font-size: 34px; line-height: 1.4; opacity: 0.85; }
+.text { position: absolute; left: 96px; top: ${ name.length > 20 ? 96 : 150 }px; width: 780px; }
+.name { font-family: Alata; font-size: 84px; line-height: 1.1; }
+.description { margin-top: 28px; font-family: "Roboto Slab"; font-weight: 400; font-size: 34px; line-height: 1.4; opacity: 0.85; }
 .url { position: absolute; left: 96px; bottom: 90px; font-family: "Roboto Slab"; font-weight: 400; font-size: 24px; opacity: 0.7; }
 .symbol { position: absolute; right: 96px; top: 180px; width: 280px; height: 280px; }`,
 	body: `
 <div class="ring" style="width: 720px; height: 720px; right: -110px; top: -40px; border-width: 26px;"></div>
-<div class="name">${ name }</div>
-<div class="description">${ description }</div>
+<div class="text"><div class="name">${ name }</div><div class="description">${ description }</div></div>
 <div class="url">${ repo ? `github.com/${ repo }` : '' }</div>
 ${ symbolSvg( 'symbol' ) }`,
 };
