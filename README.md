@@ -9,6 +9,7 @@ Platform tools build on it: [wp-plugin-tools](https://github.com/samiahmedsiddiq
 | | |
 | --- | --- |
 | `brand.json` | Colours, fonts, and every product's symbol and accent |
+| `labels.json` | The standard issue and pull request labels |
 | `fonts/` | Alata and Roboto Slab, with their licences |
 | `bin/images.mjs` | Renders a product's README banner, social preview and store images |
 | `bin/sync.mjs` | Adds the community files and a licence to a product |
@@ -19,7 +20,7 @@ Platform tools build on it: [wp-plugin-tools](https://github.com/samiahmedsiddiq
 
 ## Docs
 
-* [Repository](docs/repository.md): `.brand-kit.json`, the README header and badges, About, authors, settings.
+* [Repository](docs/repository.md): `.brand-kit.json`, the README header and badges, About, authors, labels, settings.
 * [Images](docs/images.md): the shared style, how to draw a symbol, and each product's accent.
 * [Writing](docs/writing.md): style, code comments, commits, pull requests and changelogs.
 * [Releasing](docs/releasing.md): the release steps every product follows.
