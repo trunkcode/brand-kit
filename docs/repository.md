@@ -77,6 +77,25 @@ No email addresses: issues and the support links are the way to get in touch. In
 
 `bin/sync.mjs` adds `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `ACCESSIBILITY.md` (for products with an interface), issue forms, a pull request template, `CODEOWNERS` and a `LICENSE`. It only creates missing files, so edit them freely.
 
+## Labels
+
+`labels.json` is the standard set; `bin/setup-repo.sh` creates or updates it in each repository and keeps any other labels.
+
+| Label | Use for |
+| --- | --- |
+| `bug` | Something isn't working |
+| `enhancement` | New features and improvements |
+| `documentation` | Docs, readmes and comments only |
+| `maintenance` | CI, tooling, refactors and other internal changes |
+| `dependencies` | Dependency updates (Dependabot adds it) |
+| `security` | Security fixes and hardening |
+| `breaking-change` | Changes behaviour users rely on; add it next to the type |
+| `question`, `needs-info` | Issues waiting for an answer or more details |
+| `duplicate`, `invalid`, `wontfix` | Issues closed without a change |
+| `good first issue`, `help wanted` | Issues open to contributors |
+
+Every pull request gets one type label (`bug`, `enhancement`, `documentation`, `maintenance`, `dependencies` or `security`), plus `breaking-change` if it applies. `.github/release.yml` (added by `bin/sync.mjs`) groups GitHub's generated release notes by these labels, so the notes are only as good as the labels.
+
 ## Settings
 
-`bin/setup-repo.sh` applies the same settings everywhere: squash merges only, branches deleted on merge, secret scanning with push protection, Dependabot security updates, private vulnerability reporting, CodeQL, and rulesets protecting the default branch and release tags. Run it after the first green CI run, so the ruleset can require those checks. The default branch is `main`.
+`bin/setup-repo.sh` applies the same settings everywhere: the standard labels, squash merges only, branches deleted on merge, secret scanning with push protection, Dependabot security updates, private vulnerability reporting, CodeQL, and rulesets protecting the default branch and release tags. Run it after the first green CI run, so the ruleset can require those checks. The default branch is `main`.

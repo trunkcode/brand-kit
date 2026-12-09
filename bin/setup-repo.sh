@@ -43,6 +43,13 @@ console.log(JSON.stringify({ names: c.topics || [] }));
 ' "$PRODUCT_DIR" | gh api -X PUT "$API/topics" --silent --input -
 fi
 
+step "Labels: create or update the standard set (other labels are kept)"
+node -e '
+for (const l of require(process.argv[1])) console.log([l.name, l.color, l.description].join("\t"));
+' "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/labels.json" | while IFS=$'\t' read -r name color description; do
+	gh label create "$name" --repo "$REPO" --color "$color" --description "$description" --force >/dev/null
+done
+
 step "Merge settings: squash only, PR title as the commit subject, delete branches on merge"
 gh api -X PATCH "$API" --silent \
 	-F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
