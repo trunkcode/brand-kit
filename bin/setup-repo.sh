@@ -130,12 +130,12 @@ console.log(JSON.stringify({
 ')
 upsert_ruleset "Protect main" "$MAIN_RULESET"
 
-step "Ruleset: protect release tags (v*)"
+step "Ruleset: protect release tags (vX.Y.Z)"
 upsert_ruleset "Protect release tags" '{
 	"name": "Protect release tags",
 	"target": "tag",
 	"enforcement": "active",
-	"conditions": { "ref_name": { "include": ["refs/tags/v*"], "exclude": [] } },
+	"conditions": { "ref_name": { "include": ["refs/tags/v*.*.*"], "exclude": [] } },
 	"bypass_actors": [],
 	"rules": [ { "type": "deletion" }, { "type": "non_fast_forward" }, { "type": "update", "parameters": { "update_allows_fetch_and_merge": false } } ]
 }'
