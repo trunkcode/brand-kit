@@ -1,0 +1,43 @@
+# brand-kit
+
+Shared brand, images, community files and conventions for every product: WordPress plugins, Drupal modules, npm packages, GitHub Actions and apps. It's the source of truth; when a decision changes, it changes here.
+
+Platform tools build on it: [wp-plugin-tools](https://github.com/samiahmedsiddiqui/wp-plugin-tools) for WordPress plugins, with npm and Drupal tools to follow.
+
+## What's here
+
+| | |
+| --- | --- |
+| `brand.json` | Colours, fonts, and every product's symbol and accent |
+| `fonts/` | Alata and Roboto Slab, with their licences |
+| `bin/images.mjs` | Renders a product's README banner, social preview and store images |
+| `bin/sync.mjs` | Adds the community files and a licence to a product |
+| `bin/setup-repo.sh` | Applies the shared GitHub settings, and the About details |
+| `templates/` | The community files, and each platform's links and defaults |
+| `licenses/` | GPL-2.0, GPL-3.0 and MIT texts |
+| `docs/` | The conventions |
+
+## Docs
+
+* [Repository](docs/repository.md): `.brand-kit.json`, the README header and badges, About, authors, settings.
+* [Images](docs/images.md): the shared style, how to draw a symbol, and each product's accent.
+* [Writing](docs/writing.md): style, code comments, commits, pull requests and changelogs.
+* [Releasing](docs/releasing.md): the release steps every product follows.
+* [Security](docs/security.md): how vulnerabilities are handled.
+* [Licensing](docs/licensing.md): which licence each platform uses.
+
+## Using it
+
+Clone it next to your products, add a `.brand-kit.json` to a product (see [Repository](docs/repository.md#brand-kitjson)), then:
+
+```bash
+node brand-kit/bin/sync.mjs path/to/product
+node brand-kit/bin/images.mjs path/to/product
+brand-kit/bin/setup-repo.sh OWNER/REPO path/to/product
+```
+
+`images.mjs` needs Google Chrome (set `CHROME` to use another binary) and a `design/symbol.svg`. `setup-repo.sh` needs the GitHub CLI, signed in as an admin of the repository.
+
+## License
+
+GPL-3.0-or-later. The fonts keep their own licences: Alata under the SIL Open Font License 1.1, Roboto Slab under the Apache License 2.0.

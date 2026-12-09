@@ -1,0 +1,62 @@
+{
+	"wordpress": {
+		"noun": "plugin",
+		"host": "WordPress",
+		"hostVersion": "7.1",
+		"store": "WordPress.org",
+		"storeUrl": "https://wordpress.org/plugins/{{slug}}/",
+		"supportName": "support forum",
+		"supportUrl": "https://wordpress.org/support/plugin/{{slug}}/",
+		"license": "GPL-3.0",
+		"ui": true,
+		"exportIgnore": true
+	},
+	"drupal": {
+		"noun": "module",
+		"host": "Drupal",
+		"hostVersion": "11.2",
+		"store": "Drupal.org",
+		"storeUrl": "https://www.drupal.org/project/{{slug}}",
+		"supportName": "issue queue",
+		"supportUrl": "https://www.drupal.org/project/issues/{{slug}}",
+		"license": "GPL-2.0",
+		"ui": true,
+		"exportIgnore": true
+	},
+	"npm": {
+		"noun": "package",
+		"host": "Node.js",
+		"hostVersion": "24.11.0",
+		"store": "npm",
+		"storeUrl": "https://www.npmjs.com/package/{{slug}}",
+		"supportName": "",
+		"supportUrl": "",
+		"license": "MIT",
+		"ui": false,
+		"exportIgnore": false
+	},
+	"action": {
+		"noun": "action",
+		"host": "Runner",
+		"hostVersion": "ubuntu-latest",
+		"store": "GitHub Marketplace",
+		"storeUrl": "https://github.com/marketplace/actions/{{slug}}",
+		"supportName": "",
+		"supportUrl": "",
+		"license": "MIT",
+		"ui": false,
+		"exportIgnore": false
+	},
+	"app": {
+		"noun": "app",
+		"host": "Device and OS",
+		"hostVersion": "Pixel 9, Android 16",
+		"store": "",
+		"storeUrl": "",
+		"supportName": "",
+		"supportUrl": "",
+		"license": "",
+		"ui": true,
+		"exportIgnore": false
+	}
+}
