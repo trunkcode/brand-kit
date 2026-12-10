@@ -33,9 +33,11 @@ These are the same for every product. Colours and fonts live in `brand.json`, la
 
 | Role | Colour | Hex |
 | --- | --- | --- |
-| Background | Navy, with an optional gradient to dark blue | `#0F1D38` to `#214796` |
+| Background | Midnight Navy, with an optional gradient to Royal Blue | `#0F1D38` to `#214796` |
 | Text | White | `#FFFFFF` |
-| Rings | Teal at 18% opacity | `#00B6D8` |
+| Rings | Electric Cyan at 18% opacity | `#00B6D8` |
+
+Colour names follow the TrunkCode brand guidelines, which also list Azure Blue `#0097D3`, Ice Mist `#EDF0F7` and Glacier Blue `#A8B7D3` (all in `brand.json`). Never put text on Azure Blue: white on it is only 3.3:1.
 
 * All text is white on navy or dark blue. Never put text on the accent colour.
 * Images are solid, never transparent, so they look the same in light and dark themes.
@@ -56,6 +58,10 @@ Alata has one weight: never bold or fake-bold it. Let size carry the emphasis. T
 * **WordPress.org banner**: the name small (36 px) above the tagline (72 px) on the left, the symbol large on the right, inside two rings. At least 60 px from every edge. The RTL version mirrors it.
 * **README banner**: the name (68 px) on the left and the symbol on the right. No tagline; the README's first line of text is the description, so it can be read, searched and translated.
 * **Social preview**: the name (84 px), the description (34 px, 85% opacity) and the repository address, with the symbol on the right.
+
+### TrunkCode logo
+
+Repositories owned by the `trunkcode` GitHub organisation carry the TrunkCode logo (`logo/horizontal/on-dark.svg`): above the name on the social preview (40 px high), top left on the README banner (28 px), and at the bottom of the text side on WordPress.org banners (34 px, 60 px from the edge). Other owners' images have no logo. Icons never carry it. `bin/images.mjs` reads the owner from the `origin` remote.
 
 ## Symbol
 
@@ -86,7 +92,7 @@ Pick an accent that differs from the other products in lightness as well as hue,
 | --- | --- | --- | --- |
 | Make Paths Relative | Branching path | Lime `#A3E635` | 0.65 |
 | HTTP Auth | Padlock | Amber `#F59E0B` | 0.44 |
-| Custom Permalinks | Chain | Teal `#00B6D8` | 0.38 |
+| Custom Permalinks | Chain | Electric Cyan `#00B6D8` | 0.38 |
 | Prevent XSS Vulnerability | Shield | Red `#EF4444` | 0.23 |
 | AgentWelcome | Document with a spark | Violet `#7C3AED` | 0.13 |
 
