@@ -11,6 +11,7 @@ Platform tools build on it: [wp-plugin-tools](https://github.com/samiahmedsiddiq
 | `brand.json` | Colours, fonts, and every product's symbol and accent |
 | `labels.json` | The standard issue and pull request labels |
 | `fonts/` | Alata and Roboto Slab, with their licences |
+| `logo/` | The TrunkCode logo: horizontal, vertical, favicon mark and brand symbol, in original colours, white and black, plus the horizontal on-dark version |
 | `bin/images.mjs` | Renders a product's README banner, social preview and store images |
 | `bin/sync.mjs` | Adds the community files and a licence to a product |
 | `bin/setup-repo.sh` | Applies the shared GitHub settings, and the About details |
@@ -38,6 +39,10 @@ brand-kit/bin/setup-repo.sh OWNER/REPO path/to/product
 ```
 
 `images.mjs` needs Google Chrome (set `CHROME` to use another binary) and a `design/symbol.svg`. `setup-repo.sh` needs the GitHub CLI, signed in as an admin of the repository.
+
+## Logo
+
+The `logo/` files come from the designer's logo kit and brand guidelines (December 2026). Use `favicon/` for small sizes and avatars (16, 32, 180 and 512 px masters), and `symbol/` only from about 64 px up.
 
 ## License
 

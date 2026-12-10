@@ -30,7 +30,7 @@ const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const brand = JSON.parse( fs.readFileSync( path.join( toolsDir, 'brand.json' ), 'utf8' ) );
 const config = JSON.parse( fs.readFileSync( path.join( root, '.brand-kit.json' ), 'utf8' ) );
 const { colors } = brand;
-const { name, tagline, description, platform, accent = colors.teal } = config;
+const { name, tagline, description, platform, accent = colors.electricCyan } = config;
 const symbolFile = path.join( root, 'design/symbol.svg' );
 
 if ( ! name || ! description || ! fs.existsSync( symbolFile ) || ( 'wordpress' === platform && ! tagline ) ) {
@@ -62,6 +62,11 @@ if ( clash ) {
 	console.warn( `Warning: ${ clash.name } already uses the accent ${ accent }.` );
 }
 
+// Repositories owned by TrunkCode carry the TrunkCode logo (on-dark colourway); others don't.
+const trunkcodeOwned = 'trunkcode' === repo.split( '/' )[ 0 ].toLowerCase();
+const logoUri = `data:image/svg+xml;base64,${ fs.readFileSync( path.join( toolsDir, 'logo/horizontal/on-dark.svg' ) ).toString( 'base64' ) }`;
+const logo = ( style ) => ( trunkcodeOwned ? `<img class="logo" alt="" src="${ logoUri }" style="position: absolute; display: block; ${ style }">` : '' );
+
 // The symbol's shapes, on a 256 × 256 grid; `currentColor` becomes the accent.
 const symbol = fs.readFileSync( symbolFile, 'utf8' ).replace( /^[\s\S]*?<svg[^>]*>/, '' ).replace( /<\/svg>\s*$/, '' ).trim().replaceAll( 'currentColor', accent );
 
@@ -70,8 +75,8 @@ const symbolSvg = ( className ) => `<svg class="${ className }" viewBox="0 0 256
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
 	<defs>
 		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="${ colors.navy }"/>
-			<stop offset="1" stop-color="${ colors.darkBlue }"/>
+			<stop offset="0" stop-color="${ colors.midnightNavy }"/>
+			<stop offset="1" stop-color="${ colors.royalBlue }"/>
 		</linearGradient>
 	</defs>
 	<rect width="256" height="256" fill="url(#bg)"/>
@@ -79,7 +84,7 @@ const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256
 </svg>
 `;
 
-const background = `linear-gradient(to right, ${ colors.navy } 0%, ${ colors.navy } 30%, ${ colors.darkBlue } 100%)`;
+const background = `linear-gradient(to right, ${ colors.midnightNavy } 0%, ${ colors.midnightNavy } 30%, ${ colors.royalBlue } 100%)`;
 
 const page = ( width, height, css, body, scale = 1 ) => `<!DOCTYPE html>
 <html><head><style>
@@ -106,7 +111,8 @@ function banner( rtl ) {
 <div class="ring" style="width: 760px; height: 760px; ${ end }: -120px; top: -130px; border-width: 28px;"></div>
 <div class="ring" style="width: 420px; height: 420px; ${ end }: 120px; top: 40px; border-width: 14px;"></div>
 <div class="text"><div class="name">${ name }</div><div class="tagline">${ tagline }</div></div>
-${ symbolSvg( 'symbol' ) }`,
+${ symbolSvg( 'symbol' ) }
+${ logo( `${ start }: 96px; bottom: 60px; height: 34px;` ) }`,
 	};
 }
 
@@ -119,7 +125,8 @@ const readmeBanner = {
 	body: `
 <div class="ring" style="width: 520px; height: 520px; right: -60px; top: -100px; border-width: 20px;"></div>
 <div class="name">${ name }</div>
-${ symbolSvg( 'symbol' ) }`,
+${ symbolSvg( 'symbol' ) }
+${ logo( 'left: 80px; top: 40px; height: 28px;' ) }`,
 };
 
 // GitHub social preview: name, description and repository address.
@@ -135,7 +142,8 @@ const socialPreview = {
 <div class="name">${ name }</div>
 <div class="description">${ description }</div>
 <div class="url">${ repo ? `github.com/${ repo }` : '' }</div>
-${ symbolSvg( 'symbol' ) }`,
+${ symbolSvg( 'symbol' ) }
+${ logo( 'left: 96px; top: 70px; height: 40px;' ) }`,
 };
 
 const tmp = fs.mkdtempSync( path.join( os.tmpdir(), 'brand-kit-images-' ) );

@@ -1,9 +1,12 @@
 {
 	"colors": {
-		"navy": "#0F1D38",
-		"darkBlue": "#214796",
+		"midnightNavy": "#0F1D38",
+		"royalBlue": "#214796",
+		"azureBlue": "#0097D3",
+		"electricCyan": "#00B6D8",
+		"iceMist": "#EDF0F7",
+		"glacierBlue": "#A8B7D3",
 		"white": "#FFFFFF",
-		"teal": "#00B6D8",
 		"ring": "rgba(0, 182, 216, 0.18)"
 	},
 	"fonts": {

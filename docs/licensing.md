@@ -11,5 +11,6 @@
 
 ## Third-party assets
 
+* **Logo**: the TrunkCode logo files in `logo/` belong to TrunkCode and are not covered by the repository's GPL licence. Use them only to refer to TrunkCode and its products.
 * **Fonts**: Alata (SIL Open Font License 1.1) and Roboto Slab (Apache License 2.0), in `fonts/` with their licence files. Text in images is rendered to pixels, so products don't ship the fonts.
 * Anything else copied into a product keeps its own licence and notice.
