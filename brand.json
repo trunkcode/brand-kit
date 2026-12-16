@@ -1,9 +1,12 @@
 {
 	"colors": {
-		"navy": "#0F1D38",
-		"darkBlue": "#214796",
+		"midnightNavy": "#0F1D38",
+		"royalBlue": "#214796",
+		"azureBlue": "#0097D3",
+		"electricCyan": "#00B6D8",
+		"iceMist": "#EDF0F7",
+		"glacierBlue": "#A8B7D3",
 		"white": "#FFFFFF",
-		"teal": "#00B6D8",
 		"ring": "rgba(0, 182, 216, 0.18)"
 	},
 	"fonts": {
@@ -15,6 +18,7 @@
 		{ "name": "HTTP Auth", "repo": "samiahmedsiddiqui/http-auth", "platform": "wordpress", "symbol": "Padlock", "accent": "#F59E0B" },
 		{ "name": "Prevent XSS Vulnerability", "repo": "samiahmedsiddiqui/prevent-xss-vulnerability", "platform": "wordpress", "symbol": "Shield", "accent": "#EF4444" },
 		{ "name": "Make Paths Relative", "repo": "yasglobal/make-paths-relative", "platform": "wordpress", "symbol": "Branching path", "accent": "#A3E635" },
-		{ "name": "AgentWelcome", "repo": "samiahmedsiddiqui/agentwelcome", "platform": "wordpress", "symbol": "Document with a spark", "accent": "#7C3AED" }
+		{ "name": "AgentWelcome", "repo": "samiahmedsiddiqui/agentwelcome", "platform": "wordpress", "symbol": "Document with a spark", "accent": "#7C3AED" },
+		{ "name": "Tube Twist", "repo": "trunkcode/tube-twist", "platform": "app", "symbol": "Tube with a ball", "accent": "#FF9ED2" }
 	]
 }

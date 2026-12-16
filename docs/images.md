@@ -9,7 +9,7 @@ node brand-kit/bin/images.mjs path/to/my-product
 ## What each product provides
 
 * **`design/symbol.svg`**: the product's symbol (see [Symbol](#symbol)).
-* **`.brand-kit.json`** (see [repository.md](repository.md#brand-kitjson)): `name`, `platform`, `description`, `accent`, and `tagline` for WordPress banners.
+* **`.brand-kit.json`** (see [repository.md](repository.md#brand-kitjson)): `name`, `platform`, `description`, `accent`, and `tagline` for WordPress banners and the Play feature graphic.
 
 The address on the social preview comes from the `origin` remote.
 
@@ -22,8 +22,9 @@ The address on the social preview comes from the `origin` remote.
 | `.wordpress-org/icon-256x256.png`, `icon-128x128.png`, `icon.svg` | 256, 128 | WordPress | WordPress.org icon |
 | `.wordpress-org/banner-1544x500.png`, `banner-772x250.png` | 1544 × 500, 772 × 250 | WordPress | WordPress.org banner |
 | `.wordpress-org/banner-1544x500-rtl.png`, `banner-772x250-rtl.png` | as above | WordPress | Banner for right-to-left languages, mirrored |
+| `store/feature-graphic.png` | 1024 × 500 | App | Google Play feature graphic |
 
-Drupal.org project images and app store images are planned. `.github` and `design` never ship: zips leave them out with `export-ignore`, npm packages with `files`.
+App icons are drawn per app (see [apps.md](apps.md#app-icon)). Drupal.org project images are planned. `.github` and `design` never ship: zips leave them out with `export-ignore`, npm packages with `files`.
 
 ## Shared style
 
@@ -33,9 +34,11 @@ These are the same for every product. Colours and fonts live in `brand.json`, la
 
 | Role | Colour | Hex |
 | --- | --- | --- |
-| Background | Navy, with an optional gradient to dark blue | `#0F1D38` to `#214796` |
+| Background | Midnight Navy, with an optional gradient to Royal Blue | `#0F1D38` to `#214796` |
 | Text | White | `#FFFFFF` |
-| Rings | Teal at 18% opacity | `#00B6D8` |
+| Rings | Electric Cyan at 18% opacity | `#00B6D8` |
+
+Colour names follow the TrunkCode brand guidelines, which also list Azure Blue `#0097D3`, Ice Mist `#EDF0F7` and Glacier Blue `#A8B7D3` (all in `brand.json`). Never put text on Azure Blue: white on it is only 3.3:1.
 
 * All text is white on navy or dark blue. Never put text on the accent colour.
 * Images are solid, never transparent, so they look the same in light and dark themes.
@@ -56,6 +59,11 @@ Alata has one weight: never bold or fake-bold it. Let size carry the emphasis. T
 * **WordPress.org banner**: the name small (36 px) above the tagline (72 px) on the left, the symbol large on the right, inside two rings. At least 60 px from every edge. The RTL version mirrors it.
 * **README banner**: the name (68 px) on the left and the symbol on the right. No tagline; the README's first line of text is the description, so it can be read, searched and translated.
 * **Social preview**: the name (84 px), the description (34 px, 85% opacity) and the repository address, with the symbol on the right.
+* **Play feature graphic**: the WordPress.org banner layout at 1024 × 500: the name (30 px) above the tagline (54 px), the symbol inside two rings, at least 48 px from every edge.
+
+### TrunkCode logo
+
+Repositories owned by the `trunkcode` GitHub organisation carry the TrunkCode logo (`logo/horizontal/on-dark.svg`): above the name on the social preview (40 px high), top left on the README banner (28 px), at the bottom of the text side on WordPress.org banners (34 px, 60 px from the edge) and on the Play feature graphic (28 px, 48 px from the edge). Other owners' images have no logo. Icons, splash screens and app screens never carry it. `bin/images.mjs` reads the owner from the `origin` remote.
 
 ## Symbol
 
@@ -86,9 +94,10 @@ Pick an accent that differs from the other products in lightness as well as hue,
 | --- | --- | --- | --- |
 | Make Paths Relative | Branching path | Lime `#A3E635` | 0.65 |
 | HTTP Auth | Padlock | Amber `#F59E0B` | 0.44 |
-| Custom Permalinks | Chain | Teal `#00B6D8` | 0.38 |
+| Custom Permalinks | Chain | Electric Cyan `#00B6D8` | 0.38 |
 | Prevent XSS Vulnerability | Shield | Red `#EF4444` | 0.23 |
 | AgentWelcome | Document with a spark | Violet `#7C3AED` | 0.13 |
+| Tube Twist | Tube with a ball | Bubblegum `#FF9ED2` | 0.50 |
 
 Put the accent where it shows: violet is dark, so it sits on the white shape; lime is light, so it sits on the navy background.
 
@@ -100,6 +109,12 @@ Screenshots are not rendered; take them yourself. For WordPress, save them as `.
 * Use the default admin colour scheme, with no other plugins' notices and no browser chrome.
 * 1280 to 1600 px wide, one feature per image.
 
+### App screenshots
+
+* Portrait, 1080 × 1920, 2 to 8 of them, one feature each. Save them in `store/screenshots/` as `1.png`, `2.png`, and so on.
+* Made-up progress only, never a real player's account or data.
+* A clean status bar: turn on Android's demo mode (**Developer options > System UI demo mode**) for a full battery, full signal and a fixed time.
+* No device frames, and no text on top unless it's the same style in every screenshot.
 ## Checklist
 
 * The product is in `products` in `brand.json`, and shares neither symbol nor accent with another product.

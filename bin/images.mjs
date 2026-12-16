@@ -30,11 +30,12 @@ const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const brand = JSON.parse( fs.readFileSync( path.join( toolsDir, 'brand.json' ), 'utf8' ) );
 const config = JSON.parse( fs.readFileSync( path.join( root, '.brand-kit.json' ), 'utf8' ) );
 const { colors } = brand;
-const { name, tagline, description, platform, accent = colors.teal } = config;
+const { name, tagline, description, platform, accent = colors.electricCyan } = config;
 const symbolFile = path.join( root, 'design/symbol.svg' );
 
-if ( ! name || ! description || ! fs.existsSync( symbolFile ) || ( 'wordpress' === platform && ! tagline ) ) {
-	console.error( 'Set name, description (and tagline for WordPress) in .brand-kit.json, and add design/symbol.svg.' );
+const needsTagline = [ 'wordpress', 'app' ].includes( platform );
+if ( ! name || ! description || ! fs.existsSync( symbolFile ) || ( needsTagline && ! tagline ) ) {
+	console.error( 'Set name, description (and tagline for WordPress and apps) in .brand-kit.json, and add design/symbol.svg.' );
 	process.exit( 1 );
 }
 
@@ -62,6 +63,11 @@ if ( clash ) {
 	console.warn( `Warning: ${ clash.name } already uses the accent ${ accent }.` );
 }
 
+// Repositories owned by TrunkCode carry the TrunkCode logo (on-dark colourway); others don't.
+const trunkcodeOwned = 'trunkcode' === repo.split( '/' )[ 0 ].toLowerCase();
+const logoUri = `data:image/svg+xml;base64,${ fs.readFileSync( path.join( toolsDir, 'logo/horizontal/on-dark.svg' ) ).toString( 'base64' ) }`;
+const logo = ( style ) => ( trunkcodeOwned ? `<img class="logo" alt="" src="${ logoUri }" style="position: absolute; display: block; ${ style }">` : '' );
+
 // The symbol's shapes, on a 256 × 256 grid; `currentColor` becomes the accent.
 const symbol = fs.readFileSync( symbolFile, 'utf8' ).replace( /^[\s\S]*?<svg[^>]*>/, '' ).replace( /<\/svg>\s*$/, '' ).trim().replaceAll( 'currentColor', accent );
 
@@ -70,8 +76,8 @@ const symbolSvg = ( className ) => `<svg class="${ className }" viewBox="0 0 256
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
 	<defs>
 		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="${ colors.navy }"/>
-			<stop offset="1" stop-color="${ colors.darkBlue }"/>
+			<stop offset="0" stop-color="${ colors.midnightNavy }"/>
+			<stop offset="1" stop-color="${ colors.royalBlue }"/>
 		</linearGradient>
 	</defs>
 	<rect width="256" height="256" fill="url(#bg)"/>
@@ -79,7 +85,7 @@ const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256
 </svg>
 `;
 
-const background = `linear-gradient(to right, ${ colors.navy } 0%, ${ colors.navy } 30%, ${ colors.darkBlue } 100%)`;
+const background = `linear-gradient(to right, ${ colors.midnightNavy } 0%, ${ colors.midnightNavy } 30%, ${ colors.royalBlue } 100%)`;
 
 const page = ( width, height, css, body, scale = 1 ) => `<!DOCTYPE html>
 <html><head><style>
@@ -106,7 +112,8 @@ function banner( rtl ) {
 <div class="ring" style="width: 760px; height: 760px; ${ end }: -120px; top: -130px; border-width: 28px;"></div>
 <div class="ring" style="width: 420px; height: 420px; ${ end }: 120px; top: 40px; border-width: 14px;"></div>
 <div class="text"><div class="name">${ name }</div><div class="tagline">${ tagline }</div></div>
-${ symbolSvg( 'symbol' ) }`,
+${ symbolSvg( 'symbol' ) }
+${ logo( `${ start }: 96px; bottom: 60px; height: 34px;` ) }`,
 	};
 }
 
@@ -119,7 +126,8 @@ const readmeBanner = {
 	body: `
 <div class="ring" style="width: 520px; height: 520px; right: -60px; top: -100px; border-width: 20px;"></div>
 <div class="name">${ name }</div>
-${ symbolSvg( 'symbol' ) }`,
+${ symbolSvg( 'symbol' ) }
+${ logo( 'left: 80px; top: 40px; height: 28px;' ) }`,
 };
 
 // GitHub social preview: name, description and repository address.
@@ -135,7 +143,24 @@ const socialPreview = {
 <div class="ring" style="width: 720px; height: 720px; right: -110px; top: -40px; border-width: 26px;"></div>
 <div class="text"><div class="name">${ name }</div><div class="description">${ description }</div></div>
 <div class="url">${ repo ? `github.com/${ repo }` : '' }</div>
-${ symbolSvg( 'symbol' ) }`,
+${ symbolSvg( 'symbol' ) }
+${ logo( 'left: 96px; top: 70px; height: 40px;' ) }`,
+};
+
+// Google Play feature graphic: like the WordPress.org banner, sized for Play.
+const featureGraphic = {
+	css: `
+.canvas { background: ${ background }; font-family: Alata; }
+.text { position: absolute; left: 64px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+.name { font-size: 30px; line-height: 1.2; margin-bottom: 14px; }
+.tagline { font-size: 54px; line-height: 1.12; }
+.symbol { position: absolute; right: 92px; top: 100px; width: 300px; height: 300px; }`,
+	body: `
+<div class="ring" style="width: 600px; height: 600px; right: -100px; top: -50px; border-width: 24px;"></div>
+<div class="ring" style="width: 360px; height: 360px; right: 62px; top: 70px; border-width: 12px;"></div>
+<div class="text"><div class="name">${ name }</div><div class="tagline">${ tagline }</div></div>
+${ symbolSvg( 'symbol' ) }
+${ logo( 'left: 64px; bottom: 48px; height: 28px;' ) }`,
 };
 
 const tmp = fs.mkdtempSync( path.join( os.tmpdir(), 'brand-kit-images-' ) );
@@ -168,6 +193,11 @@ if ( 'wordpress' === platform ) {
 			render( `.wordpress-org/banner-${ width }x${ height }${ rtl ? '-rtl' : '' }.png`, width, height, page( 1544, 500, css, body, scale ) );
 		}
 	}
+}
+
+// Apps: the Google Play feature graphic. App icons are drawn per app; see docs/apps.md.
+if ( 'app' === platform ) {
+	render( 'store/feature-graphic.png', 1024, 500, page( 1024, 500, featureGraphic.css, featureGraphic.body ) );
 }
 
 // GitHub, also shown on npm: README banner and social preview.

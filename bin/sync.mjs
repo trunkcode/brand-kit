@@ -5,6 +5,8 @@
  *   node bin/sync.mjs <product-dir> [--dry-run]
  *
  * - Creates files from templates/seed only where the product has none.
+ *   Files in templates/<platform> replace or add to them.
+ * - Creates .github/dependabot.yml for the package managers the product uses.
  * - Creates LICENSE from licenses/ if missing.
  * - Export-ignores `design` for platforms shipped as a zip.
  *
@@ -50,10 +52,14 @@ function repoFromGit() {
 
 const repo = config.repo || repoFromGit() || `OWNER/${ path.basename( root ) }`;
 const slug = config.slug || repo.split( '/' )[ 1 ];
-const sub = ( value ) => value.replace( /\{\{slug\}\}/g, slug );
+const appId = config.appId || '';
+const sub = ( value ) => ( value.includes( '{{appId}}' ) && ! appId ? '' : value.replace( /\{\{slug\}\}/g, slug ).replace( /\{\{appId\}\}/g, appId ) );
 const storeUrl = sub( platform.storeUrl );
 const supportUrl = sub( platform.supportUrl );
 const support = supportUrl ? `[${ platform.supportName }](${ supportUrl })` : '';
+const supportEmail = config.supportEmail || platform.supportEmail || '';
+const email = supportEmail ? `[${ supportEmail }](mailto:${ supportEmail })` : '';
+const issueLink = `open an [issue](https://github.com/${ repo }/issues/new/choose).`;
 const vars = {
 	name: config.name,
 	slug,
@@ -63,10 +69,24 @@ const vars = {
 	hostVersion: platform.hostVersion,
 	storeLatest: storeUrl ? `, which is the version available on [${ platform.store }](${ storeUrl })` : '',
 	supportOr: supportUrl ? `, or the ${ platform.supportName }` : ', or discussions',
-	supportLine: support ? ` For questions and help, use the ${ support }.` : '',
-	supportHelp: support ? `use the ${ support }.` : `open an [issue](https://github.com/${ repo }/issues/new/choose).`,
+	supportLine: support ? ` For questions and help, use the ${ support }.` : ( email ? ` For questions and help, email ${ email }.` : '' ),
+	supportHelp: support ? `use the ${ support }.` : ( email ? `email ${ email }.` : issueLink ),
 	contactLinks: supportUrl ? `contact_links:\n  - name: ${ platform.supportName[ 0 ].toUpperCase() + platform.supportName.slice( 1 ) }\n    url: ${ supportUrl }\n    about: Questions and help.` : '',
-	contact: config.contactUrl ? `the [contact form](${ config.contactUrl })` : `[GitHub](https://github.com/${ repo })`,
+	contact: config.contactUrl ? `the [contact form](${ config.contactUrl })` : ( email || `[GitHub](https://github.com/${ repo })` ),
+	// Private repositories can't use GitHub's private vulnerability reporting.
+	reportVia: config.private && email ? `by email to ${ email }` : `through [GitHub's private vulnerability reporting](https://github.com/${ repo }/security/advisories/new)`,
+	replyLine: config.private && email
+		? "You'll get a reply by email. Once a fix is released, it's announced with credit to you, unless you'd rather stay anonymous."
+		: "You'll get a reply in the advisory. Once a fix is released, the advisory is published with credit to you, unless you'd rather stay anonymous.",
+	bugsVia: config.private && email ? `email ${ email }.` : issueLink,
+	codeowners: config.codeowners || `@${ repo.split( '/' )[ 0 ] }`,
+	appId,
+	flutterVersion: config.flutterVersion || '',
+	supportEmail,
+	privacyUrl: config.privacyUrl || platform.privacyUrl || '',
+	storeUrl,
+	description: config.description || '',
+	tagline: config.tagline || '',
 	year: String( new Date().getFullYear() ),
 	author: config.author?.name || repo.split( '/' )[ 0 ],
 };
@@ -93,11 +113,31 @@ function listFiles( dir, base = dir ) {
 }
 
 // Community files; ACCESSIBILITY.md only for products with an interface.
-for ( const file of listFiles( path.join( toolsDir, 'templates/seed' ) ) ) {
+// templates/<platform> replaces seed files of the same name and adds its own.
+const templates = new Map();
+for ( const dir of [ 'seed', config.platform ] ) {
+	const full = path.join( toolsDir, 'templates', dir );
+	if ( fs.existsSync( full ) && fs.statSync( full ).isDirectory() ) {
+		listFiles( full ).forEach( ( file ) => templates.set( file, path.join( full, file ) ) );
+	}
+}
+for ( const [ file, source ] of templates ) {
 	if ( 'ACCESSIBILITY.md' === file && ! platform.ui ) {
 		continue;
 	}
-	create( file, fill( fs.readFileSync( path.join( toolsDir, 'templates/seed', file ), 'utf8' ) ) );
+	create( file, fill( fs.readFileSync( source, 'utf8' ) ) );
+}
+
+// Dependabot, for the package managers found in the product.
+const ecosystems = [
+	[ 'github-actions', '.github/workflows' ],
+	[ 'composer', 'composer.json' ],
+	[ 'npm', 'package.json' ],
+	[ 'pub', 'pubspec.yaml' ],
+].filter( ( [ , file ] ) => exists( file ) );
+if ( ecosystems.length ) {
+	const updates = ecosystems.map( ( [ name ] ) => `  - package-ecosystem: ${ name }\n    directory: /\n    schedule:\n      interval: weekly\n    labels: [ dependencies ]` ).join( '\n' );
+	create( '.github/dependabot.yml', `# Weekly dependency updates (brand-kit).\nversion: 2\nupdates:\n${ updates }\n` );
 }
 
 // LICENSE, unless the product already has one under any common name.
