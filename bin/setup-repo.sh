@@ -2,7 +2,7 @@
 #
 # Applies the shared repository settings to a GitHub repository.
 #
-#   bin/setup-repo.sh OWNER/REPO [product-dir]
+#   bin/setup-repo.sh [--priority-labels] OWNER/REPO [product-dir]
 #
 # Needs Node.js and the GitHub CLI (`gh`), signed in as an admin of the repository.
 # Safe to run again: settings are updated, not duplicated.
@@ -16,18 +16,34 @@
 #
 # It doesn't touch secrets; the platform tools list the ones they need.
 #
+# --priority-labels also adds the P0 to P3 labels from labels-priority.json.
+#
+# Private repositories on GitHub's Free plan don't get rulesets, secret
+# scanning, CodeQL or private vulnerability reporting; those steps are
+# skipped with a note.
+#
 
 set -euo pipefail
 
-REPO="${1:-}"
-PRODUCT_DIR="${2:-}"
+PRIORITY_LABELS=false
+ARGS=()
+for arg in "$@"; do
+	case "$arg" in
+		--priority-labels) PRIORITY_LABELS=true ;;
+		*) ARGS+=("$arg") ;;
+	esac
+done
+REPO="${ARGS[0]:-}"
+PRODUCT_DIR="${ARGS[1]:-}"
 if [[ -z "$REPO" || "$REPO" != */* ]]; then
-	echo "Usage: $0 OWNER/REPO [product-dir]" >&2
+	echo "Usage: $0 [--priority-labels] OWNER/REPO [product-dir]" >&2
 	exit 1
 fi
 
 API="repos/$REPO"
+KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 step() { printf '\n➤ %s\n' "$1"; }
+PRIVATE=$(gh api "$API" --jq .private)
 
 if [[ -n "$PRODUCT_DIR" && -f "$PRODUCT_DIR/.brand-kit.json" ]]; then
 	step "About: description, website and topics from .brand-kit.json"
@@ -43,12 +59,20 @@ console.log(JSON.stringify({ names: c.topics || [] }));
 ' "$PRODUCT_DIR" | gh api -X PUT "$API/topics" --silent --input -
 fi
 
-step "Labels: create or update the standard set (other labels are kept)"
-node -e '
+add_labels() {
+	node -e '
 for (const l of require(process.argv[1])) console.log([l.name, l.color, l.description].join("\t"));
-' "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/labels.json" | while IFS=$'\t' read -r name color description; do
-	gh label create "$name" --repo "$REPO" --color "$color" --description "$description" --force >/dev/null
-done
+' "$1" | while IFS=$'\t' read -r name color description; do
+		gh label create "$name" --repo "$REPO" --color "$color" --description "$description" --force >/dev/null
+	done
+}
+
+step "Labels: create or update the standard set (other labels are kept)"
+add_labels "$KIT_DIR/labels.json"
+if [[ "$PRIORITY_LABELS" == true ]]; then
+	add_labels "$KIT_DIR/labels-priority.json"
+	echo "  Added the priority labels."
+fi
 
 step "Merge settings: squash only, PR title as the commit subject, delete branches on merge"
 gh api -X PATCH "$API" --silent \
@@ -58,23 +82,33 @@ gh api -X PATCH "$API" --silent \
 	-F has_wiki=false -F has_projects=false
 
 step "Security: secret scanning, push protection, Dependabot security updates"
-gh api -X PATCH "$API" --silent --input - <<'EOF'
+if ! gh api -X PATCH "$API" --silent --input - 2>/dev/null <<'EOF'
 {"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}
 EOF
+then
+	echo "  Skipped secret scanning: private repositories need a paid plan for it."
+fi
 gh api -X PUT "$API/vulnerability-alerts" --silent
 gh api -X PUT "$API/automated-security-fixes" --silent
 
 step "Private vulnerability reporting"
-gh api -X PUT "$API/private-vulnerability-reporting" --silent
+if [[ "$PRIVATE" == true ]]; then
+	echo "  Skipped: only public repositories have it. Set \"private\": true in .brand-kit.json so SECURITY.md asks for reports by email."
+else
+	gh api -X PUT "$API/private-vulnerability-reporting" --silent
+fi
 
 step "Code scanning (CodeQL default setup)"
-gh api -X PATCH "$API/code-scanning/default-setup" --silent -f state=configured \
-	|| echo "  Couldn't enable CodeQL default setup (it needs a supported language such as JavaScript); skipped."
+gh api -X PATCH "$API/code-scanning/default-setup" --silent -f state=configured 2>/dev/null \
+	|| echo "  Couldn't enable CodeQL default setup (it needs a supported language such as JavaScript, and a paid plan for private repositories); skipped."
 
 # Upserts a ruleset by name.
 upsert_ruleset() {
 	local name="$1" body="$2" id
-	id=$(gh api "$API/rulesets" --jq ".[] | select(.name == \"$name\") | .id")
+	if ! id=$(gh api "$API/rulesets" --jq ".[] | select(.name == \"$name\") | .id" 2>/dev/null); then
+		echo "  Skipped ruleset \"$name\": private repositories need a paid plan for it."
+		return
+	fi
 	if [[ -n "$id" ]]; then
 		gh api -X PUT "$API/rulesets/$id" --silent --input - <<<"$body"
 		echo "  Updated ruleset \"$name\"."

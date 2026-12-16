@@ -10,19 +10,21 @@ Platform tools build on it: [wp-plugin-tools](https://github.com/samiahmedsiddiq
 | --- | --- |
 | `brand.json` | Colours, fonts, and every product's symbol and accent |
 | `labels.json` | The standard issue and pull request labels |
+| `labels-priority.json` | Optional priority labels, P0 to P3 |
 | `fonts/` | Alata and Roboto Slab, with their licences |
 | `logo/` | The TrunkCode logo: horizontal, vertical, favicon mark and brand symbol, in original colours, white and black, plus the horizontal on-dark version |
-| `bin/images.mjs` | Renders a product's README banner, social preview and store images |
+| `bin/images.mjs` | Renders a product's README banner, social preview and store images (WordPress.org, Google Play) |
 | `bin/sync.mjs` | Adds the community files and a licence to a product |
 | `bin/setup-repo.sh` | Applies the shared GitHub settings, and the About details |
-| `templates/` | The community files, and each platform's links and defaults |
-| `licenses/` | GPL-2.0, GPL-3.0 and MIT texts |
+| `templates/` | The community files, each platform's links and defaults, and app templates (store listing, Android workflow) |
+| `licenses/` | GPL-2.0, GPL-3.0, MIT and proprietary texts |
 | `docs/` | The conventions |
 
 ## Docs
 
 * [Repository](docs/repository.md): `.brand-kit.json`, the README header and badges, About, authors, labels, settings.
 * [Images](docs/images.md): the shared style, how to draw a symbol, and each product's accent.
+* [Apps](docs/apps.md): app IDs, app icons, store listings, privacy, the About screen, Android builds and signing.
 * [Writing](docs/writing.md): style, code comments, commits, pull requests and changelogs.
 * [Releasing](docs/releasing.md): the release steps every product follows.
 * [Security](docs/security.md): how vulnerabilities are handled.
@@ -35,7 +37,7 @@ Clone it next to your products, add a `.brand-kit.json` to a product (see [Repos
 ```bash
 node brand-kit/bin/sync.mjs path/to/product
 node brand-kit/bin/images.mjs path/to/product
-brand-kit/bin/setup-repo.sh OWNER/REPO path/to/product
+brand-kit/bin/setup-repo.sh [--priority-labels] OWNER/REPO path/to/product
 ```
 
 `images.mjs` needs Google Chrome (set `CHROME` to use another binary) and a `design/symbol.svg`. `setup-repo.sh` needs the GitHub CLI, signed in as an admin of the repository.

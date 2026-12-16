@@ -1,0 +1,6 @@
+[
+	{ "name": "P0 - must have", "color": "b60205", "description": "The next release can't ship without it" },
+	{ "name": "P1 - should have", "color": "d93f0b", "description": "Planned for the next release" },
+	{ "name": "P2 - nice to have", "color": "fbca04", "description": "After the next release" },
+	{ "name": "P3 - later", "color": "c2e0c6", "description": "Someday or exploratory" }
+]
