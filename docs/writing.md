@@ -31,4 +31,4 @@ For Google Play and App Store listings:
 ## Changelogs
 
 * One line per user-visible change, starting with what changed ("Fixed passwords with `&` never matching").
-* Headings with the version and date, e.g. `= 1.1.0 - Nov 23, 2026 =` in `readme.txt`, `## 1.1.0 - 2026-11-23` in `CHANGELOG.md`.
+* Headings with the version and date, e.g. `= 1.1.0 - Nov 23, 2026 =` in `readme.txt`, `## 1.1.0 - Nov 23, 2026` in `CHANGELOG.md`.
