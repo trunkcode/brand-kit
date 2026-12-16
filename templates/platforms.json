@@ -51,11 +51,13 @@
 		"noun": "app",
 		"host": "Device and OS",
 		"hostVersion": "Pixel 9, Android 16",
-		"store": "",
-		"storeUrl": "",
+		"store": "Google Play",
+		"storeUrl": "https://play.google.com/store/apps/details?id={{appId}}",
 		"supportName": "",
 		"supportUrl": "",
-		"license": "",
+		"supportEmail": "support@trunkcode.com",
+		"privacyUrl": "https://www.trunkcode.com/privacy-policy/",
+		"license": "Proprietary",
 		"ui": true,
 		"exportIgnore": false
 	}

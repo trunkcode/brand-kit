@@ -33,8 +33,9 @@ const { colors } = brand;
 const { name, tagline, description, platform, accent = colors.electricCyan } = config;
 const symbolFile = path.join( root, 'design/symbol.svg' );
 
-if ( ! name || ! description || ! fs.existsSync( symbolFile ) || ( 'wordpress' === platform && ! tagline ) ) {
-	console.error( 'Set name, description (and tagline for WordPress) in .brand-kit.json, and add design/symbol.svg.' );
+const needsTagline = [ 'wordpress', 'app' ].includes( platform );
+if ( ! name || ! description || ! fs.existsSync( symbolFile ) || ( needsTagline && ! tagline ) ) {
+	console.error( 'Set name, description (and tagline for WordPress and apps) in .brand-kit.json, and add design/symbol.svg.' );
 	process.exit( 1 );
 }
 
@@ -146,6 +147,22 @@ ${ symbolSvg( 'symbol' ) }
 ${ logo( 'left: 96px; top: 70px; height: 40px;' ) }`,
 };
 
+// Google Play feature graphic: like the WordPress.org banner, sized for Play.
+const featureGraphic = {
+	css: `
+.canvas { background: ${ background }; font-family: Alata; }
+.text { position: absolute; left: 64px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+.name { font-size: 30px; line-height: 1.2; margin-bottom: 14px; }
+.tagline { font-size: 54px; line-height: 1.12; }
+.symbol { position: absolute; right: 92px; top: 100px; width: 300px; height: 300px; }`,
+	body: `
+<div class="ring" style="width: 600px; height: 600px; right: -100px; top: -50px; border-width: 24px;"></div>
+<div class="ring" style="width: 360px; height: 360px; right: 62px; top: 70px; border-width: 12px;"></div>
+<div class="text"><div class="name">${ name }</div><div class="tagline">${ tagline }</div></div>
+${ symbolSvg( 'symbol' ) }
+${ logo( 'left: 64px; bottom: 48px; height: 28px;' ) }`,
+};
+
 const tmp = fs.mkdtempSync( path.join( os.tmpdir(), 'brand-kit-images-' ) );
 
 function render( file, width, height, html ) {
@@ -176,6 +193,11 @@ if ( 'wordpress' === platform ) {
 			render( `.wordpress-org/banner-${ width }x${ height }${ rtl ? '-rtl' : '' }.png`, width, height, page( 1544, 500, css, body, scale ) );
 		}
 	}
+}
+
+// Apps: the Google Play feature graphic. App icons are drawn per app; see docs/apps.md.
+if ( 'app' === platform ) {
+	render( 'store/feature-graphic.png', 1024, 500, page( 1024, 500, featureGraphic.css, featureGraphic.body ) );
 }
 
 // GitHub, also shown on npm: README banner and social preview.
