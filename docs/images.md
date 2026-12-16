@@ -98,6 +98,8 @@ Pick an accent that differs from the other products in lightness as well as hue,
 | Prevent XSS Vulnerability | Shield | Red `#EF4444` | 0.23 |
 | AgentWelcome | Document with a spark | Violet `#7C3AED` | 0.13 |
 | Tube Twist | Tube with a ball | Bubblegum `#FF9ED2` | 0.50 |
+| check-http-status | Magnifying glass | Yellow `#FDE047` | 0.75 |
+| Check HTTP Status action | Page with a check mark | Green `#4ADE80` | 0.55 |
 
 Put the accent where it shows: violet is dark, so it sits on the white shape; lime is light, so it sits on the navy background.
 
