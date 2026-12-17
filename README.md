@@ -11,7 +11,7 @@ Platform tools build on it: [wp-plugin-tools](https://github.com/samiahmedsiddiq
 | `brand.json` | Colours, fonts, and every product's symbol and accent |
 | `labels.json` | The standard issue and pull request labels |
 | `labels-priority.json` | Optional priority labels, P0 to P3 |
-| `fonts/` | Alata and Roboto Slab, with their licences |
+| `fonts/` | Alata, Outfit's digits (used inside Alata text) and Roboto Slab, with their licences |
 | `logo/` | The TrunkCode logo: horizontal, vertical, favicon mark and brand symbol, in original colours, white and black, plus the horizontal on-dark version |
 | `bin/images.mjs` | Renders a product's README banner, social preview and store images (WordPress.org, Google Play) |
 | `bin/sync.mjs` | Adds the community files and a licence to a product |
@@ -48,4 +48,4 @@ The `logo/` files come from the designer's logo kit and brand guidelines (Decemb
 
 ## License
 
-GPL-3.0-or-later. The fonts keep their own licences: Alata under the SIL Open Font License 1.1, Roboto Slab under the Apache License 2.0.
+GPL-3.0-or-later. The fonts keep their own licences: Alata and Outfit under the SIL Open Font License 1.1, Roboto Slab under the Apache License 2.0.

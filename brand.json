@@ -11,6 +11,7 @@
 	},
 	"fonts": {
 		"headline": "fonts/alata/Alata-Regular.ttf",
+		"headlineDigits": "fonts/outfit/Outfit-Digits.ttf",
 		"text": "fonts/roboto-slab/RobotoSlab[wght].ttf"
 	},
 	"products": [

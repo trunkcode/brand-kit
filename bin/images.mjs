@@ -39,7 +39,7 @@ if ( ! name || ! description || ! fs.existsSync( symbolFile ) || ( needsTagline 
 	process.exit( 1 );
 }
 
-for ( const font of [ 'alata/Alata-Regular.ttf', 'roboto-slab/RobotoSlab[wght].ttf' ] ) {
+for ( const font of [ 'alata/Alata-Regular.ttf', 'outfit/Outfit-Digits.ttf', 'roboto-slab/RobotoSlab[wght].ttf' ] ) {
 	if ( ! fs.existsSync( path.join( fonts, font ) ) ) {
 		console.error( `Missing font: ${ path.join( fonts, font ) }` );
 		process.exit( 1 );
@@ -90,6 +90,7 @@ const background = `linear-gradient(to right, ${ colors.midnightNavy } 0%, ${ co
 const page = ( width, height, css, body, scale = 1 ) => `<!DOCTYPE html>
 <html><head><style>
 @font-face { font-family: Alata; src: url("${ pathToFileURL( path.join( fonts, 'alata/Alata-Regular.ttf' ) ) }"); }
+@font-face { font-family: Alata; unicode-range: U+0030-0039; src: url("${ pathToFileURL( path.join( fonts, 'outfit/Outfit-Digits.ttf' ) ) }"); }
 @font-face { font-family: "Roboto Slab"; font-weight: 100 900; src: url("${ pathToFileURL( path.join( fonts, 'roboto-slab/RobotoSlab[wght].ttf' ) ) }"); }
 html, body { margin: 0; width: ${ width * scale }px; height: ${ height * scale }px; overflow: hidden; }
 .canvas { position: relative; width: ${ width }px; height: ${ height }px; overflow: hidden; zoom: ${ scale }; color: ${ colors.white }; }
