@@ -49,9 +49,12 @@ Colour names follow the TrunkCode brand guidelines, which also list Azure Blue `
 | Font | Use | Licence |
 | --- | --- | --- |
 | Alata (Regular only) | Names and headlines | SIL Open Font License 1.1 (`fonts/alata/OFL.txt`) |
+| Outfit digits (0 to 9, weight 500) | The digits inside Alata text | SIL Open Font License 1.1 (`fonts/outfit/OFL.txt`) |
 | Roboto Slab | Descriptions, addresses, small text | Apache License 2.0 (`fonts/roboto-slab/LICENSE.txt`) |
 
-Alata has one weight: never bold or fake-bold it. Let size carry the emphasis. Text is rendered to pixels, so viewers never need the fonts.
+Alata has one weight: never bold or fake-bold it. Let size carry the emphasis.
+
+Alata's "1" is a plain vertical stroke, so next to letters or dots it reads like "l" ("2.1", "H1"). Wherever Alata is used, take the digits 0 to 9 from Outfit: declare a second `Alata` font face after the first, with `unicode-range: U+0030-0039` and `fonts/outfit/Outfit-Digits.ttf`. The later face wins for those characters, so every letter and punctuation mark stays Alata. The website does the same. Text is rendered to pixels, so viewers never need the fonts.
 
 ### Layouts
 
