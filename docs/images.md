@@ -61,7 +61,7 @@ Alata's "1" is a plain vertical stroke, so next to letters or dots it reads like
 * **Icon**: the symbol centred on the gradient, filling the whole square. No text, no rounded corners or border; WordPress.org adds its own.
 * **WordPress.org banner**: the name small (36 px) above the tagline (72 px) on the left, the symbol large on the right, inside two rings. At least 60 px from every edge. The RTL version mirrors it.
 * **README banner**: the name (68 px) on the left and the symbol on the right. No tagline; the README's first line of text is the description, so it can be read, searched and translated.
-* **Social preview**: the name (84 px), the description (34 px, 85% opacity) and the repository address, with the symbol on the right.
+* **Social preview**: the name (84 px, or 62 px for names over 20 characters on images with the TrunkCode logo), the description (34 px, 85% opacity) and the repository address, with the symbol on the right.
 * **Play feature graphic**: the WordPress.org banner layout at 1024 × 500: the name (30 px) above the tagline (54 px), the symbol inside two rings, at least 48 px from every edge.
 
 ### TrunkCode logo
@@ -103,6 +103,11 @@ Pick an accent that differs from the other products in lightness as well as hue,
 | Tube Twist | Tube with a ball | Bubblegum `#FF9ED2` | 0.50 |
 | check-http-status | Magnifying glass | Yellow `#FDE047` | 0.75 |
 | Check HTTP Status action | Page with a check mark | Green `#4ADE80` | 0.55 |
+| Hugo SEO | Rising bars | Peach `#FDBA74` | 0.57 |
+| markdown-it-table-wrap | Table in brackets | Lavender `#C4B5FD` | 0.52 |
+| markdown-it-external-link | Box with an arrow | Sky blue `#60A5FA` | 0.36 |
+| detect-external-link | Dots inside and outside a box | Mint `#5EEAD4` | 0.66 |
+| remarkable-seo | Tag | Fuchsia `#E879F9` | 0.38 |
 
 Put the accent where it shows: violet is dark, so it sits on the white shape; lime is light, so it sits on the navy background.
 
