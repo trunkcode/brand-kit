@@ -131,12 +131,15 @@ ${ symbolSvg( 'symbol' ) }
 ${ logo( 'left: 80px; top: 40px; height: 28px;' ) }`,
 };
 
-// GitHub social preview: name, description and repository address.
+// GitHub social preview: name, description and repository address. A long name wraps to two lines and starts
+// higher; with the TrunkCode logo above it there's no room for that, so it's set smaller on one line instead.
+const longName = name.length > 20;
+const smallName = longName && trunkcodeOwned;
 const socialPreview = {
 	css: `
 .canvas { background: ${ background }; }
-.text { position: absolute; left: 96px; top: ${ name.length > 20 ? 96 : 150 }px; width: 780px; }
-.name { font-family: Alata; font-size: 84px; line-height: 1.1; }
+.text { position: absolute; left: 96px; top: ${ longName && ! smallName ? 96 : 150 }px; width: 780px; }
+.name { font-family: Alata; font-size: ${ smallName ? 62 : 84 }px; line-height: 1.1; }
 .description { margin-top: 28px; font-family: "Roboto Slab"; font-weight: 400; font-size: 34px; line-height: 1.4; opacity: 0.85; }
 .url { position: absolute; left: 96px; bottom: 90px; font-family: "Roboto Slab"; font-weight: 400; font-size: 24px; opacity: 0.7; }
 .symbol { position: absolute; right: 96px; top: 180px; width: 280px; height: 280px; }`,
