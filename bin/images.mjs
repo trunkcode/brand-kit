@@ -118,11 +118,12 @@ ${ logo( `${ start }: 96px; bottom: 60px; height: 34px;` ) }`,
 	};
 }
 
-// GitHub README banner: the name and symbol only; the description is text below it.
+// GitHub README banner: the name and symbol only; the description is text below it. A long name is set smaller,
+// so it ends before the ring.
 const readmeBanner = {
 	css: `
 .canvas { background: ${ background }; font-family: Alata; }
-.name { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 68px; }
+.name { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; align-items: center; font-size: ${ name.length > 20 ? 54 : 68 }px; }
 .symbol { position: absolute; right: 110px; top: 40px; width: 240px; height: 240px; }`,
 	body: `
 <div class="ring" style="width: 520px; height: 520px; right: -60px; top: -100px; border-width: 20px;"></div>

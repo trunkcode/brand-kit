@@ -60,7 +60,7 @@ Alata's "1" is a plain vertical stroke, so next to letters or dots it reads like
 
 * **Icon**: the symbol centred on the gradient, filling the whole square. No text, no rounded corners or border; WordPress.org adds its own.
 * **WordPress.org banner**: the name small (36 px) above the tagline (72 px) on the left, the symbol large on the right, inside two rings. At least 60 px from every edge. The RTL version mirrors it.
-* **README banner**: the name (68 px) on the left and the symbol on the right. No tagline; the README's first line of text is the description, so it can be read, searched and translated.
+* **README banner**: the name (68 px, or 54 px when it's longer than 20 characters, so it ends before the ring) on the left and the symbol on the right. No tagline; the README's first line of text is the description, so it can be read, searched and translated.
 * **Social preview**: the name (84 px, or 62 px for names over 20 characters on images with the TrunkCode logo), the description (34 px, 85% opacity) and the repository address, with the symbol on the right.
 * **Play feature graphic**: the WordPress.org banner layout at 1024 × 500: the name (30 px) above the tagline (54 px), the symbol inside two rings, at least 48 px from every edge.
 
