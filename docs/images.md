@@ -103,6 +103,7 @@ Pick an accent that differs from the other products in lightness as well as hue,
 | Tube Twist | Tube with a ball | Bubblegum `#FF9ED2` | 0.50 |
 | check-http-status | Magnifying glass | Yellow `#FDE047` | 0.75 |
 | Check HTTP Status action | Page with a check mark | Green `#4ADE80` | 0.55 |
+| check-http-status-mcp | Speech bubble with a magnifying glass | Salmon `#FF8A70` | 0.41 |
 | Hugo SEO | Rising bars | Peach `#FDBA74` | 0.57 |
 | markdown-it-table-wrap | Table in brackets | Lavender `#C4B5FD` | 0.52 |
 | markdown-it-external-link | Box with an arrow | Sky blue `#60A5FA` | 0.36 |

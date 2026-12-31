@@ -23,6 +23,7 @@
 		{ "name": "Tube Twist", "repo": "trunkcode/tube-twist", "platform": "app", "symbol": "Tube with a ball", "accent": "#FF9ED2" },
 		{ "name": "check-http-status", "repo": "trunkcode/check-http-status", "platform": "npm", "symbol": "Magnifying glass", "accent": "#FDE047" },
 		{ "name": "Check HTTP Status action", "repo": "trunkcode/check-http-status-action", "platform": "action", "symbol": "Page with a check mark", "accent": "#4ADE80" },
+		{ "name": "check-http-status-mcp", "repo": "trunkcode/check-http-status-mcp", "platform": "npm", "symbol": "Speech bubble with a magnifying glass", "accent": "#FF8A70" },
 		{ "name": "Hugo SEO", "repo": "trunkcode/hugo-seo", "platform": "npm", "symbol": "Rising bars", "accent": "#FDBA74" },
 		{ "name": "markdown-it-table-wrap", "repo": "trunkcode/markdown-it-table-wrap", "platform": "npm", "symbol": "Table in brackets", "accent": "#C4B5FD" },
 		{ "name": "markdown-it-external-link", "repo": "trunkcode/markdown-it-external-link", "platform": "npm", "symbol": "Box with an arrow", "accent": "#60A5FA" },
